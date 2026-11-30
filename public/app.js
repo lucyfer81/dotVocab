@@ -1,4 +1,5 @@
-import { shouldRejectInputType, sanitizeValue, renderMirrorHtml, diffHtml } from "./spell-helpers.js";
+import { diffHtml } from "./spell-helpers.js";
+import { bindSpellInput } from "./spell-input.js";
 import { sfx } from "./sfx.js";
 import { showConfirm, showToast } from "./ui.js";
 import { createTtsPlayer } from "./tts-player.js";
@@ -84,25 +85,6 @@ function shuffle(arr) {
   return arr;
 }
 
-// ---------- spell input: password field + mirror display ----------
-// iOS does not show the predictive bar for type=password; the mirror div is
-// what the user actually sees, since password dots would be useless here.
-function makeSpellInput(input, mirror, placeholder) {
-  let last = "";
-  const render = () => { mirror.innerHTML = renderMirrorHtml(input.value, placeholder); };
-  input.addEventListener("input", (e) => {
-    if (shouldRejectInputType(e.inputType)) { input.value = last; return; }
-    const cleaned = sanitizeValue(input.value);
-    if (cleaned !== input.value) input.value = cleaned;
-    last = input.value;
-    render();
-  });
-  input.addEventListener("paste", (e) => e.preventDefault());
-  mirror.addEventListener("click", () => input.focus());
-  render();
-  return { render };
-}
-
 // ---------- identity ----------
 async function showIdentity() {
   const users = await api("/users");
@@ -163,10 +145,8 @@ async function showHome() {
   render(wrap);
 }
 
-// ---------- 学习卡片（每日/加练共用骨架，整局持久防 iOS 键盘掉焦） ----------
-// iPad 的键盘只对手势内的 focus() 弹出，且 DOM 重建会丢焦点、收键盘。
-// 因此学习卡片整局持久，换词时原地更新；提交/发音按钮 pointerdown 不抢焦点，
-// 输入框焦点全程不动 —— 虚拟键盘常驻，孩子换词无需再点输入框。
+// ---------- 学习卡片（每日/加练共用，整局保留输入框和 ABC 键盘） ----------
+// 换词时原地更新；提交/发音按钮不抢输入框焦点，以免 iPad 收起系统键盘。
 function buildStudyCard(title, withReveal) {
   return $(`<section class="study">
     <header class="top"><h2>${escapeHtml(title)}</h2><button class="link" id="quit">✖️ 退出</button></header>
@@ -181,7 +161,7 @@ function buildStudyCard(title, withReveal) {
     </div>
     <div class="spell-row">
       <div class="spell-input">
-        <div class="spell-mirror" id="mirror"></div>
+        <div class="spell-mirror" id="mirror" aria-hidden="true"></div>
         <input type="password" id="ans"
                autocorrect="off" autocapitalize="off" autocomplete="off"
                spellcheck="false" inputmode="text"
@@ -190,6 +170,7 @@ function buildStudyCard(title, withReveal) {
       <button class="big" id="action">提交</button>
     </div>
     <div id="fb" class="fb"></div>
+    <button type="button" class="link" id="spell-keyboard-mode" aria-controls="spell-keyboard"></button>
   </section>`);
 }
 
@@ -317,7 +298,10 @@ function runDailySession(opened, confirmedDuringOpen) {
       okText: "返回基地",
       cancelText: "继续任务",
     });
-    if (!ok) return;
+    if (!ok) {
+      study?.spell.focus();
+      return;
+    }
     returnHome();
   }
 
@@ -342,13 +326,11 @@ function runDailySession(opened, confirmedDuringOpen) {
     card.querySelector("#reveal").addEventListener("pointerdown", keepFocus);
     card.querySelector("#action").onclick = () => actionHandler && actionHandler();
     card.querySelector("#reveal").onclick = () => currentReveal && currentReveal();
-    const inp = card.querySelector("#ans");
-    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") actionHandler && actionHandler(); });
-    const { render: spellRender } = makeSpellInput(inp, card.querySelector("#mirror"), "拼写英文单词");
+    const spell = bindSpellInput(card, { userId: currentUser.id, onAction: () => actionHandler?.() });
     render(card);
     updateProgress();
     study = {
-      inp, spellRender,
+      spell,
       play: card.querySelector("#play"),
       meaning: card.querySelector("#meaning"),
       wordcard: card.querySelector(".wordcard"),
@@ -410,15 +392,13 @@ function runDailySession(opened, confirmedDuringOpen) {
   function spellingCard(w) {
     const s = ensureStudy();
     let submitted = false; // guard against double Enter / double-tap
-    s.play.onclick = () => { speak(w.term); s.inp.focus(); };
+    s.play.onclick = () => { speak(w.term); s.spell.focus(); };
     s.meaning.innerHTML = escapeHtml(w.meaning);
     s.fb.innerHTML = "";
     s.reveal.disabled = false;
     s.action.textContent = "提交";
     s.wordcard.classList.remove("launch", "shake"); // 上一个词的动效复位
-    s.inp.value = "";
-    s.spellRender();
-    s.inp.focus();
+    s.spell.reset();
     speak(w.term); // 单词出现自动读一次（被拦就静默，🔊 按钮仍可按需读）
 
     function applyResult(correct, raw) {
@@ -458,7 +438,8 @@ function runDailySession(opened, confirmedDuringOpen) {
       if (submitted) return;
       if (activeItemId !== w.id || statusById.get(w.id) === "done") return nextCard();
       submitted = true;
-      const raw = s.inp.value.trim();
+      const raw = s.spell.value.trim();
+      s.spell.lock();
       actionHandler = null; // 反馈期间按钮/Enter 不再响应
       queueAnswer("spell", raw);
       applyResult(isCorrect(w, "spell", raw), raw);
@@ -475,9 +456,7 @@ function runDailySession(opened, confirmedDuringOpen) {
         <p><small>先记一次小失误，把它拼对就算订正成功！</small></p></div>`;
       sfx.wrong();
       speak(w.term);
-      s.inp.value = "";
-      s.spellRender();
-      s.inp.focus();
+      s.spell.reset();
     };
 
     actionHandler = submitSpell;
@@ -557,7 +536,10 @@ async function startMistakeSession() {
       okText: "返回基地",
       cancelText: "继续练习",
     });
-    if (!ok) return;
+    if (!ok) {
+      study?.spell.focus();
+      return;
+    }
     aborted = true;
     stopSpeak();
     showHome();
@@ -582,13 +564,11 @@ async function startMistakeSession() {
     card.querySelector("#play").addEventListener("pointerdown", keepFocus);
     card.querySelector("#action").addEventListener("pointerdown", keepFocus);
     card.querySelector("#action").onclick = () => actionHandler && actionHandler();
-    const inp = card.querySelector("#ans");
-    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") actionHandler && actionHandler(); });
-    const { render: spellRender } = makeSpellInput(inp, card.querySelector("#mirror"), "拼写英文单词");
+    const spell = bindSpellInput(card, { userId: currentUser.id, onAction: () => actionHandler?.() });
     render(card);
     updateProgress();
     study = {
-      inp, spellRender,
+      spell,
       play: card.querySelector("#play"),
       meaning: card.querySelector("#meaning"),
       wordcard: card.querySelector(".wordcard"),
@@ -612,21 +592,20 @@ async function startMistakeSession() {
   function spellingCard(w) {
     return new Promise((resolve) => {
       const s = ensureStudy();
-      s.play.onclick = () => { speak(w.term); s.inp.focus(); };
+      s.play.onclick = () => { speak(w.term); s.spell.focus(); };
       s.meaning.innerHTML = escapeHtml(w.meaning);
       s.fb.innerHTML = "";
       s.action.textContent = "提交";
       s.wordcard.classList.remove("launch", "shake");
-      s.inp.value = "";
-      s.spellRender();
-      s.inp.focus();
+      s.spell.reset();
       speak(w.term);
       let submitted = false;
 
       async function submit() {
         if (submitted) return; // ignore repeated submits (double Enter)
         submitted = true;
-        const raw = s.inp.value.trim();
+        const raw = s.spell.value.trim();
+        s.spell.lock();
         const correct = judgeAccepted(w.accepted, w.term, raw);
         // 乐观 UI：本地判定先出反馈；练习日志后台并行上报（同 eventId 自动重试一次），
         // 失败只做非阻塞提示——绝不让网络问题打断练习节奏。

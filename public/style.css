@@ -162,6 +162,58 @@ h1,h2,h3 { margin:0.4em 0; }
 .spell-row .spell-input { flex:1; min-width:0; }
 .spell-row .big { width:auto; flex-shrink:0; margin:0; white-space:nowrap; }
 
+/* ---------- ABC 拼写键盘 ---------- */
+.spell-kb {
+  max-width: 640px; margin: 10px auto;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 16px;
+  background: rgba(255,255,255,.10);
+  touch-action: manipulation; /* 去掉双击缩放延迟；不影响页面滚动 */
+}
+/* grid 的 display 会压过浏览器默认的 [hidden]{display:none}，必须显式补上 */
+.spell-kb[hidden], .spell-kb [hidden] { display: none !important; }
+
+.spell-kb-page {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)); /* 7 列：A–G/H–N/O–U/V–Z */
+  gap: 6px;
+}
+.spell-kb-bar { display: flex; gap: 6px; margin-top: 6px; }
+
+.spell-kb-key {
+  min-height: 48px;              /* 触控高度；宽度由 7/6 列布局保证（iPad ≥48px） */
+  appearance: none; -webkit-appearance: none;
+  border: 0; border-radius: 10px; padding: 0 4px;
+  font-family: inherit; font-size: 20px; font-weight: 700;
+  color: var(--ink);
+  background: rgba(255,255,255,.15);
+  cursor: pointer;
+  -webkit-user-select: none; user-select: none;
+  transition: transform .06s, background .12s;
+}
+.spell-kb-key:enabled:active { background: rgba(56,225,255,.35); transform: translateY(2px); }
+.spell-kb-key:focus { outline: 3px solid var(--pri); outline-offset: 2px; }
+.spell-kb-key:disabled { opacity: .55; cursor: default; }
+.spell-kb-space { flex: 1 1 auto; min-width: 0; }
+.spell-kb-toggle { min-width: 64px; padding-inline: 10px; background: rgba(255,255,255,.08); }
+.spell-kb-back { min-width: 64px; font-size: 24px; }
+#spell-keyboard-mode { min-height: 44px; }
+
+/* 窄屏（手机竖屏）：7 列会挤到 48px 以下，降为 6 列；只改列数，按键 DOM
+   顺序不变（字母页变 a–f/g–l/m–r/s–x/y–z，符号页顺序同样保持） */
+@media (max-width: 430px) {
+  .spell-kb-page { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 371px) {
+  .spell-kb-page { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* 宽屏（iPad 横版/笔记本）：按键文字放大一档 */
+@media (min-width: 1024px) {
+  .spell-kb-key { font-size: 22px; }
+  .spell-kb-back { font-size: 26px; }
+}
+
 /* ---------- 家长后台：输入控件统一外观 + 词库行/行内编辑 ---------- */
 body.admin input:not([type="checkbox"]), body.admin select, body.admin textarea {
   width: 100%; padding: 10px; font-size: 16px;
