@@ -17,6 +17,7 @@
 //   配额在生成时读取并随清单头固化，之后修改配额不影响已生成清单。
 
 import { parseDailySpellings } from "../public/daily-judge.js";
+import type { Database } from "./platform";
 
 const SHANGHAI_DATE = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" });
 
@@ -104,7 +105,7 @@ FROM daily_lists h, picked p
 WHERE h.user_id = ?1 AND h.study_date = ?3 AND h.generation_token = ?5`;
 
 export async function openDailyList(
-  db: D1Database,
+  db: Database,
   userId: number,
   nowMs: number,
 ): Promise<DailyOpenResult> {

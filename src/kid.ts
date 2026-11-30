@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { Env } from "./index";
+import type { Database, Env } from "./platform";
 import { updateSrs, emptyState, type SrsState } from "./srs";
 import { parseJsonBody } from "./http";
 import { DAILY_ITEM_COUNTS_SQL, dayStr, openDailyList } from "./daily-list";
@@ -25,7 +25,7 @@ const UPSERT_STATS_SQL = `INSERT INTO user_stats (user_id, stars, streak_days, l
     END,
     last_play_date = excluded.last_play_date`;
 
-async function applyReviewStats(db: D1Database, userId: number, now: number, correct: boolean) {
+async function applyReviewStats(db: Database, userId: number, now: number, correct: boolean) {
   const today = dayStr(now);
   const yesterday = dayStr(now - 86_400_000);
   const starDelta = correct ? 1 : 0;
@@ -48,7 +48,7 @@ function parseAccepted(json: string | null | undefined): string[] {
   }
 }
 
-async function userExists(db: D1Database, userId: number) {
+async function userExists(db: Database, userId: number) {
   return db.prepare("SELECT id FROM users WHERE id=?").bind(userId).first();
 }
 

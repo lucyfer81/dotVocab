@@ -1,5 +1,6 @@
 import { DAILY_ITEM_COUNTS_SQL, dayEndMs, dayStr } from "./daily-list";
 import { POOL_SENSES_SQL } from "./vocabulary";
+import type { Database } from "./platform";
 
 const DAY_MS = 86_400_000;
 
@@ -39,7 +40,7 @@ type RepeatedMistake = {
   latestCorrect: number;
 };
 
-export async function readParentDashboard(db: D1Database, userId: number, now: number) {
+export async function readParentDashboard(db: Database, userId: number, now: number) {
   const day = dayStr(now);
   const recentStart = shiftDay(day, -6);
   const monthStart = shiftDay(day, -29);

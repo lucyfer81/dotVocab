@@ -1,5 +1,5 @@
 import { createMiddleware } from "hono/factory";
-import type { Env } from "./index";
+import type { Env } from "./platform";
 
 async function sha256Bytes(s: string): Promise<Uint8Array> {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));

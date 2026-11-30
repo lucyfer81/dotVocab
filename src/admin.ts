@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { Env } from "./index";
+import type { Env } from "./platform";
 import { adminAuth } from "./auth";
 import { parseWordCsv } from "./csv";
 import { DAILY_ITEM_COUNTS_SQL, dayStr } from "./daily-list";

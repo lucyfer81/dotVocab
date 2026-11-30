@@ -1,5 +1,6 @@
 import { dayStr } from "./daily-list";
 import { cardStage, type CardRating } from "./fsrs";
+import type { Database } from "./platform";
 
 export const POOL_SENSES_SQL = `
   SELECT DISTINCT x.sense_id
@@ -24,7 +25,7 @@ interface VocabularyEntry {
   locations: Location[];
 }
 
-export async function readVocabulary(db: D1Database, userId: number) {
+export async function readVocabulary(db: Database, userId: number) {
   const { results } = await db.prepare(`
     WITH pool_senses AS (${POOL_SENSES_SQL}),
     grades AS (

@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { Env } from "./index";
+import type { AudioCache, Env } from "./platform";
 import { isValidTerm } from "./term";
 
 const XML_ENTITIES: Record<string, string> = {
@@ -68,7 +68,7 @@ export function makeAzureProvider(env: {
 }
 
 export async function synthesizeWithCache(opts: {
-  kv: KVNamespace;
+  kv: AudioCache;
   lang: string;
   term: string;
   provider: TtsProvider;

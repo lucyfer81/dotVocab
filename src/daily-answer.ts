@@ -50,6 +50,7 @@
 
 import { advanceCard, type CardRating } from "./fsrs";
 import { dayStr } from "./daily-list";
+import type { Database } from "./platform";
 import { matchesDailySpelling, normalizeDailyAnswer, parseDailySpellings } from "../public/daily-judge.js";
 
 export type DailyAction = "spell" | "reveal";
@@ -248,12 +249,12 @@ function loserResult(row: AuthRow, eventId: string, stage: DailyStage): DailyAns
 
 // 抢占落选后的统一出口：重读权威状态，区分"条目消失"(404)、"当日已翻篇"(409)
 // 与"被他人抢占"(200 落选响应)。落选路径全程零写入。
-async function readAuthOr404(db: D1Database, itemId: number) {
+async function readAuthOr404(db: Database, itemId: number) {
   return db.prepare(READ_AUTH_SQL).bind(itemId).first<AuthRow>();
 }
 
 export async function submitDailyAnswer(
-  db: D1Database,
+  db: Database,
   input: DailyAnswerInput,
   nowMs: number,
 ): Promise<DailyAnswerOutcome> {
