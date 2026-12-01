@@ -107,34 +107,89 @@ function poolPanel({books, quotas}, refreshProgress) {
   return panel;
 }
 
+const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+const dayParts = day => day.split("-").map(Number);
+const monthDay = day => { const [, m, d] = dayParts(day); return `${m}/${d}`; };
+const monthDayCn = day => { const [, m, d] = dayParts(day); return `${m}月${d}日`; };
+// 用日期分量构造本地时间再取星期，不受浏览器时区影响
+const weekdayOf = day => { const [y, m, d] = dayParts(day); return `周${WEEKDAYS[new Date(y, m - 1, d).getDay()]}`; };
+
 function setupDailyMix(panel, children) {
   let week = 0;
   let request = 0;
   const content = panel.querySelector(".mix-content");
+  const range = panel.querySelector(".mix-range");
+  const status = panel.querySelector("[role=status]");
   const older = panel.querySelector(".older");
   const newer = panel.querySelector(".newer");
+
+  // 一根柱子 = 一天：柱顶标「复习 / 新词」，柱内蓝色复习在下、橙色新词在上；
+  // --p 是当天总量相对全图最大值的比例，两个孩子共用同一刻度便于对比。
+  function column(day, counts, max, { forecast = false, today = false } = {}) {
+    const label = forecast ? "明天" : today ? "今天" : weekdayOf(day);
+    const kind = ["mix-col"];
+    if (forecast) kind.push("is-forecast");
+    if (today) kind.push("is-today");
+    if (!counts) kind.push("is-empty");
+    const summary = counts ? `复习 ${counts.due}，新词 ${counts.fresh}` : "未生成";
+    // --p 挂在 .mix-plot 上，柱子与柱顶数字共同继承，保证数字始终贴在柱顶
+    const scale = counts ? ` style="--p:${((counts.due + counts.fresh) / max).toFixed(3)}"` : "";
+    let plot;
+    if (!counts) {
+      plot = `<span class="mix-vals">未生成</span><div class="mix-bar"></div>`;
+    } else {
+      const total = counts.due + counts.fresh;
+      const seg = (cls, n) => n ? `<i class="mix-seg ${cls}" style="height:${(n / total * 100).toFixed(2)}%"></i>` : "";
+      plot = `<span class="mix-vals"><b class="mix-v-due">${counts.due}</b><span class="mix-v-sep">/</span><b class="mix-v-fresh">${counts.fresh}</b></span>
+        <div class="mix-bar">${seg("mix-seg-fresh", counts.fresh)}${seg("mix-seg-due", counts.due)}</div>`;
+    }
+    return `<li class="${kind.join(" ")}" aria-label="${forecast ? "预测，" : ""}${monthDayCn(day)}${label}，${summary}">
+      <div class="mix-col-body" aria-hidden="true"><div class="mix-plot"${scale}>${plot}</div>
+        <span class="mix-wd">${label}</span><time class="mix-dt" datetime="${day}">${monthDay(day)}</time></div></li>`;
+  }
+
+  function render(data) {
+    const max = Math.max(1, ...[...data.history, ...data.forecast].map(e => e.due + e.fresh));
+    const days = [...data.days].reverse(); // 旧→新从左到右，明天预测接在最右
+    const today = week === 0 ? days[days.length - 1] : null;
+    const pick = (list, day, id) => list.find(e => e.day === day && e.userId === id);
+    range.textContent = `${monthDayCn(days[0])} – ${monthDayCn(days[days.length - 1])}`;
+    content.innerHTML = children.length ? `<div class="mix-grid">${children.map(child => {
+      const sum = days.reduce((acc, day) => {
+        const e = pick(data.history, day, child.id);
+        if (e) { acc.due += e.due; acc.fresh += e.fresh; }
+        return acc;
+      }, { due: 0, fresh: 0 });
+      const cols = days.map(day => column(day, pick(data.history, day, child.id), max, { today: day === today }));
+      cols.push(column(data.tomorrow, data.forecast.find(e => e.userId === child.id), max, { forecast: true }));
+      return `<article class="mix-child">
+        <div class="mix-child-head"><h3>${esc(child.name)}</h3>
+          <p class="muted mix-sum">7 天合计 复习 ${sum.due} · 新词 ${sum.fresh}</p></div>
+        <ol class="mix-chart" aria-label="${esc(child.name)}每天的复习词与新词数量">${cols.join("")}</ol></article>`;
+    }).join("")}</div>` : `<p class="muted">暂无孩子</p>`;
+  }
+
   async function refresh(target = week) {
     const current = ++request;
     older.disabled = newer.disabled = true;
-    const status = panel.querySelector("[role=status]");
+    status.textContent = "";
+    if (!content.children.length) content.innerHTML = `<p class="muted mix-loading">正在加载…</p>`;
+    content.setAttribute("aria-busy", "true");
     try {
       const data = await api(`/daily-mix?week=${target}`);
       if (current !== request) return;
       week = target;
-      const row = (label, entries) => `<tr><th scope="row">${esc(label)}</th>${children.map(child => {
-        const counts = entries.find(entry => entry.userId === child.id);
-        return `<td>${counts ? `${counts.due} / ${counts.fresh}` : "未生成"}</td>`;
-      }).join("")}</tr>`;
-      content.innerHTML = `<table><thead><tr><th>日期</th>${children.map(child =>
-        `<th>${esc(child.name)}<br>复习 / 新词</th>`).join("")}</tr></thead><tbody>
-        ${row(`${data.tomorrow}（预测）`, data.forecast)}
-        ${data.days.map(day => row(day, data.history.filter(entry => entry.day === day))).join("")}
-        </tbody></table>`;
-      status.textContent = "";
+      render(data);
     } catch (e) {
-      if (current === request) status.textContent = e.message;
+      if (current !== request) return;
+      if (content.querySelector(".mix-grid")) status.textContent = e.message;
+      else {
+        content.innerHTML = `<p class="bad">每日清单加载失败。${esc(e.message)} <button type="button" class="link">重试</button></p>`;
+        content.querySelector("button").onclick = () => refresh();
+      }
     } finally {
       if (current === request) {
+        content.removeAttribute("aria-busy");
         older.disabled = week >= 5200;
         newer.disabled = week === 0;
       }
@@ -152,9 +207,24 @@ async function dashboard(selectedId) {
   const wrap = $(`<section>
     <header class="top"><h1>家长后台</h1><button class="link" id="out">退出</button></header>
     <section id="daily-mix"><h2>每日清单：复习词与新词</h2>
-      <p>按清单安排数统计。明日预测按当前卡片、开放单元和配额计算，实际以打开清单时为准。</p>
-      <div class="mix-content"></div><p role="status"></p>
-      <button class="older">前 7 天</button> <button class="newer">后 7 天</button></section>
+      <p class="muted mix-desc">按清单安排数统计。明日预测按当前卡片、开放单元和配额计算，实际以打开清单时为准。</p>
+      <div class="mix-card">
+        <div class="mix-toolbar">
+          <ul class="mix-legend" aria-label="图例">
+            <li><i class="mix-key mix-key-due"></i>复习词</li>
+            <li><i class="mix-key mix-key-fresh"></i>新词</li>
+            <li><i class="mix-key mix-key-forecast"></i>明日预测</li>
+          </ul>
+          <div class="mix-nav" role="group" aria-label="切换周">
+            <button type="button" class="older">‹ 前一周</button>
+            <span class="mix-range"></span>
+            <button type="button" class="newer">后一周 ›</button>
+          </div>
+        </div>
+        <div class="mix-content"></div>
+        <p role="status" class="mix-status"></p>
+      </div>
+    </section>
     <section id="progress-panel">
       <h2>学习进度</h2>
       <label for="dashboard-child">选择孩子</label>
