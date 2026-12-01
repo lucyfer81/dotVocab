@@ -2,13 +2,42 @@ import { Hono } from "hono";
 import type { Env } from "./platform";
 import { adminAuth } from "./auth";
 import { parseWordCsv } from "./csv";
-import { DAILY_ITEM_COUNTS_SQL, dayStr } from "./daily-list";
+import { DAILY_ITEM_COUNTS_SQL, dayEndMs, dayStr } from "./daily-list";
 import { parseJsonBody } from "./http";
 import { readParentDashboard } from "./parent-dashboard";
 import { POOL_SENSES_SQL, readVocabulary } from "./vocabulary";
 
 const admin = new Hono<{ Bindings: Env }>();
 admin.use("*", adminAuth);
+
+admin.get("/daily-mix", async (c) => {
+  const week = Number(c.req.query("week") ?? 0);
+  if (!Number.isInteger(week) || week < 0 || week > 5200) return c.json({ error: "周数无效" }, 400);
+  const now = Date.now();
+  const dayAt = (offset: number) => dayStr(now + offset * 86_400_000);
+  const days = Array.from({ length: 7 }, (_, i) => dayAt(-7 * week - i));
+  const tomorrow = dayAt(1);
+  const db = c.env.DB;
+  const [history, forecast] = await db.batch([
+    db.prepare(`SELECT h.study_date AS day, h.user_id AS userId,
+        COUNT(CASE WHEN i.kind='due' THEN 1 END) AS due,
+        COUNT(CASE WHEN i.kind='new' THEN 1 END) AS fresh
+      FROM daily_lists h LEFT JOIN daily_items i ON i.list_id=h.id
+      WHERE h.study_date BETWEEN ? AND ? GROUP BY h.id`).bind(days[6], days[0]),
+    db.prepare(`WITH pool AS (${POOL_SENSES_SQL}), candidates AS (
+      SELECT u.id AS userId, COALESCE(q.daily_limit,10) AS quota,
+        COUNT(CASE WHEN c.due_at <= ? THEN 1 END) AS due,
+        COUNT(CASE WHEN p.sense_id IS NOT NULL AND c.sense_id IS NULL THEN 1 END) AS fresh
+      FROM users u LEFT JOIN user_quotas q ON q.user_id=u.id
+      LEFT JOIN pool p ON 1=1
+      LEFT JOIN user_cards c ON c.user_id=u.id AND c.sense_id=p.sense_id
+      GROUP BY u.id)
+      SELECT userId, MIN(quota,due) AS due, MIN(MAX(quota-due,0),fresh) AS fresh
+      FROM candidates`).bind(dayEndMs(tomorrow)),
+  ]);
+  c.header("Cache-Control", "no-store");
+  return c.json({ days, history: history.results, tomorrow, forecast: forecast.results });
+});
 
 admin.get("/curriculum", async (c) => {
   const db = c.env.DB;

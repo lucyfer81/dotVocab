@@ -67,6 +67,18 @@ it("家长面板按清单归属日统计首答、订正配对和开放池预测"
         ('extra-right',1,'river',NULL,'unit','spell',1,0)`),
     ]);
 
+    const mix = await (await request("daily-mix")).json<{
+      days: string[]; history: unknown[]; forecast: unknown[]; tomorrow: string;
+    }>();
+    expect(mix.days).toHaveLength(7);
+    expect(mix.tomorrow).toBe("2026-12-01");
+    expect(mix.history).toEqual(expect.arrayContaining([
+      { day: "2026-11-30", userId: 1, due: 3, fresh: 1 },
+      { day: "2026-11-30", userId: 2, due: 0, fresh: 0 },
+    ]));
+    expect(mix.forecast).toEqual(expect.arrayContaining([
+      { userId: 1, due: 1, fresh: 0 }, { userId: 2, due: 1, fresh: 1 },
+    ]));
     const res = await request("dashboard/1");
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");

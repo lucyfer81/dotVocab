@@ -107,11 +107,54 @@ function poolPanel({books, quotas}, refreshProgress) {
   return panel;
 }
 
+function setupDailyMix(panel, children) {
+  let week = 0;
+  let request = 0;
+  const content = panel.querySelector(".mix-content");
+  const older = panel.querySelector(".older");
+  const newer = panel.querySelector(".newer");
+  async function refresh(target = week) {
+    const current = ++request;
+    older.disabled = newer.disabled = true;
+    const status = panel.querySelector("[role=status]");
+    try {
+      const data = await api(`/daily-mix?week=${target}`);
+      if (current !== request) return;
+      week = target;
+      const row = (label, entries) => `<tr><th scope="row">${esc(label)}</th>${children.map(child => {
+        const counts = entries.find(entry => entry.userId === child.id);
+        return `<td>${counts ? `${counts.due} / ${counts.fresh}` : "未生成"}</td>`;
+      }).join("")}</tr>`;
+      content.innerHTML = `<table><thead><tr><th>日期</th>${children.map(child =>
+        `<th>${esc(child.name)}<br>复习 / 新词</th>`).join("")}</tr></thead><tbody>
+        ${row(`${data.tomorrow}（预测）`, data.forecast)}
+        ${data.days.map(day => row(day, data.history.filter(entry => entry.day === day))).join("")}
+        </tbody></table>`;
+      status.textContent = "";
+    } catch (e) {
+      if (current === request) status.textContent = e.message;
+    } finally {
+      if (current === request) {
+        older.disabled = week >= 5200;
+        newer.disabled = week === 0;
+      }
+    }
+  }
+  older.onclick = () => refresh(week + 1);
+  newer.onclick = () => refresh(week - 1);
+  void refresh();
+  return () => refresh();
+}
+
 async function dashboard(selectedId) {
   const [curriculum, units, words] = await Promise.all([api("/curriculum"), api("/units"), api("/words")]);
   const children = curriculum.quotas.map(({ userId, name }) => ({ id: userId, name }));
   const wrap = $(`<section>
     <header class="top"><h1>家长后台</h1><button class="link" id="out">退出</button></header>
+    <section id="daily-mix"><h2>每日清单：复习词与新词</h2>
+      <p>按清单安排数统计。明日预测按当前卡片、开放单元和配额计算，实际以打开清单时为准。</p>
+      <div class="mix-content"></div><p role="status"></p>
+      <button class="older">前 7 天</button> <button class="newer">后 7 天</button></section>
     <section id="progress-panel">
       <h2>学习进度</h2>
       <label for="dashboard-child">选择孩子</label>
@@ -148,7 +191,8 @@ async function dashboard(selectedId) {
   const progressPanel = wrap.querySelector("#progress-panel");
   const childSelect = progressPanel.querySelector("#dashboard-child");
   const refreshProgress = setupParentDashboard(progressPanel, children, api, selectedId);
-  progressPanel.after(poolPanel(curriculum, refreshProgress));
+  const refreshMix = setupDailyMix(wrap.querySelector("#daily-mix"), children);
+  progressPanel.after(poolPanel(curriculum, () => Promise.all([refreshProgress(), refreshMix()])));
   wrap.querySelector("#out").onclick = () => { token=""; localStorage.removeItem("dotvocab_admin_token"); loginView(); };
   const sel = wrap.querySelector("#target");
   units.forEach(u => { const o=document.createElement("option"); o.value=u.id; o.textContent=`${u.book} · ${u.unit}`; sel.appendChild(o); });
@@ -200,7 +244,7 @@ async function dashboard(selectedId) {
         body: JSON.stringify({ scope: "global", user_ids: [user.id], deep: true }),
       });
       resetResult.textContent = `已重置 ${user.name} 的全部学习记录。`;
-      await refreshProgress();
+      await Promise.all([refreshProgress(), refreshMix()]);
     } catch (e) { resetResult.textContent = e.message; }
     finally { rUser.disabled = resetButton.disabled = false; }
   };
