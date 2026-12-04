@@ -19,11 +19,29 @@ export function bindSpellInput(card, { userId, onAction }) {
   const preference = `dotvocab:spell-keyboard:${userId}`;
   let value = "";
   let locked = false;
+  let needsSpace = false; // 当前题目含空格：开启事前提醒
 
-  const { element: keyboard, showLetters } = createSpellKeyboard({ onKey: edit });
+  const { element: keyboard, showLetters, setSpaceHint, flashSpace: flashSpaceKey } = createSpellKeyboard({ onKey: edit });
   keyboard.id = "spell-keyboard";
   toggle.before(keyboard);
   const keys = keyboard.querySelectorAll("button");
+
+  // 事前提醒（2026-12-04）在两种键盘模式下的落点：ABC 键盘让空格键发光；
+  // 系统键盘点不亮它的空格键，改为在输入框右上角挂一个小标签。
+  const spaceCue = document.createElement("span");
+  spaceCue.className = "space-cue";
+  spaceCue.id = "space-cue";
+  spaceCue.hidden = true;
+  spaceCue.innerHTML = '<i class="keycap" aria-hidden="true"></i>别忘空格';
+  input.after(spaceCue);
+  spaceCue.addEventListener("animationend", () => spaceCue.classList.remove("flash"));
+
+  function updateSpaceCue() {
+    spaceCue.hidden = !(needsSpace && !input.readOnly);
+    // 标签藏起来时不能让读屏软件还念这条提示
+    if (spaceCue.hidden) input.removeAttribute("aria-describedby");
+    else input.setAttribute("aria-describedby", "space-cue");
+  }
 
   function update(next) {
     value = sanitizeValue(next);
@@ -49,6 +67,7 @@ export function bindSpellInput(card, { userId, onAction }) {
     input.type = abc ? "text" : "password";
     keyboard.hidden = !abc;
     toggle.textContent = abc ? "用系统键盘" : "用 ABC 键盘";
+    updateSpaceCue();
   }
 
   function focus() {
@@ -108,5 +127,19 @@ export function bindSpellInput(card, { userId, onAction }) {
       focus();
     },
     lock: () => setLocked(true),
+    // 换题时调用：词组（含空格）开启事前提醒，其余词关闭
+    showSpaceCue(on) {
+      needsSpace = on;
+      spaceCue.classList.remove("flash"); // 上一题的闪烁不带到新题
+      setSpaceHint(on);
+      updateSpaceCue();
+    },
+    // 提交时发现只差空格：让空格键（系统键盘下是小标签）闪几下
+    flashSpace() {
+      if (input.readOnly) return flashSpaceKey();
+      spaceCue.classList.remove("flash");
+      void spaceCue.offsetWidth; // 强制重排，让同一个动画可以重复触发
+      spaceCue.classList.add("flash");
+    },
   };
 }

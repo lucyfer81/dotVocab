@@ -52,5 +52,21 @@ export function createSpellKeyboard({ onKey }) {
   bar.append(toggle, spaceKey, backKey);
   root.append(lettersPage, symbolsPage, bar);
 
-  return { element: root, showLetters: () => showPage(false) };
+  // 空格提示（2026-12-04）：题目含空格时空格键持续发光（setSpaceHint）；
+  // 提交时发现只差空格，再急闪几下把注意力引到这个键上（flashSpace）。
+  spaceKey.addEventListener("animationend", () => spaceKey.classList.remove("spell-kb-flash"));
+
+  return {
+    element: root,
+    showLetters: () => showPage(false),
+    setSpaceHint: (on) => {
+      spaceKey.classList.toggle("spell-kb-glow", on);
+      if (!on) spaceKey.classList.remove("spell-kb-flash"); // 上一题的闪烁不带到新题
+    },
+    flashSpace: () => {
+      spaceKey.classList.remove("spell-kb-flash");
+      void spaceKey.offsetWidth; // 强制重排，让同一个动画可以重复触发
+      spaceKey.classList.add("spell-kb-flash");
+    },
+  };
 }

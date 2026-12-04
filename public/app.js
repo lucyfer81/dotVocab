@@ -1,9 +1,9 @@
-import { diffHtml } from "./spell-helpers.js";
+import { answerHtml, diffResult, spaceNudgeHtml } from "./spell-helpers.js";
 import { bindSpellInput } from "./spell-input.js";
 import { sfx } from "./sfx.js";
 import { showConfirm, showToast } from "./ui.js";
 import { createTtsPlayer } from "./tts-player.js";
-import { matchesDailySpelling, normalizeDailyAnswer } from "./daily-judge.js";
+import { matchesDailySpelling, normalizeDailyAnswer, spacingOnlyTarget } from "./daily-judge.js";
 import { createDailySync, recordPracticeAnswer, scheduleDailyItems } from "./review-client.js";
 import { slugFromPath, nameForSlug, resolveUser, SLUG_BY_NAME } from "./user-routing.js";
 
@@ -75,6 +75,29 @@ function judgeAccepted(accepted, term, ans) {
   const a = String(ans ?? "").trim().toLowerCase();
   const list = Array.isArray(accepted) && accepted.length ? accepted : [term];
   return list.some((x) => String(x).trim().toLowerCase() === a);
+}
+
+// ---------- 空格提醒（2026-12-04）----------
+// 词库里约 1/4 是词组。以前漏打空格等于完全答错（FSRS 记 Again、没星星、进错词本），
+// 而孩子既看不见自己打的空格，也看不懂错在哪。三层提醒：
+//   A 空格可见化（spell-helpers.js）；B 提交前拦下「只差空格」；C 事前让空格键发光。
+// 词组：词干或任一可接受拼写里带空格
+function needsSpace(w) {
+  return [w.term, ...(Array.isArray(w.accepted) ? w.accepted : [])]
+    .some((s) => typeof s === "string" && s.includes(" "));
+}
+
+// 提交前拦下「只差空格」的答案：不算作答、不上报、不锁输入，保留他打的内容，
+// 提醒后由他自己补上空格再提交（届时按全对判定，照常发星星）。返回 true 表示已提醒。
+// state.nudges 记录本题已被提醒的次数：第 2 次起给出词形提示。
+function nudgeSpacing(s, state, raw, spellings) {
+  const target = spacingOnlyTarget(raw, spellings);
+  if (!target) return false;
+  state.nudges++;
+  s.fb.innerHTML = spaceNudgeHtml(target, raw, state.nudges);
+  s.spell.flashSpace();
+  sfx.hint();
+  return true;
 }
 
 function shuffle(arr) {
@@ -399,7 +422,9 @@ function runDailySession(opened, confirmedDuringOpen) {
     s.action.textContent = "提交";
     s.wordcard.classList.remove("launch", "shake"); // 上一个词的动效复位
     s.spell.reset();
+    s.spell.showSpaceCue(needsSpace(w)); // 事前提醒：词组让空格键发光
     speak(w.term); // 单词出现自动读一次（被拦就静默，🔊 按钮仍可按需读）
+    const spaceNudges = { nudges: 0 };
 
     function applyResult(correct, raw) {
       if (correct) {
@@ -418,8 +443,9 @@ function runDailySession(opened, confirmedDuringOpen) {
         });
       } else {
         streak = 0;
-        const cmp = diffHtml(w.term.toLowerCase(), raw.toLowerCase());
-        s.fb.innerHTML = `<div><span class="bad">🚀 差一点点！正确：<span class="cmp">${cmp}</span></span></div>`;
+        const diff = diffResult(w.term.toLowerCase(), raw.toLowerCase());
+        s.fb.innerHTML = `<div><span class="bad">🚀 差一点点！正确：<span class="cmp">${diff.html}</span></span></div>`
+          + (diff.notice ? `<div><span class="nudge">🛰️ ${diff.notice}</span></div>` : "");
         s.wordcard.classList.add("shake");
         sfx.wrong();
         speak(w.term); // 与阅读正确拼写并行；点「下一题」立即打断残留读音
@@ -437,12 +463,15 @@ function runDailySession(opened, confirmedDuringOpen) {
     function submitSpell() {
       if (submitted) return;
       if (activeItemId !== w.id || statusById.get(w.id) === "done") return nextCard();
-      submitted = true;
       const raw = s.spell.value.trim();
+      const correct = isCorrect(w, "spell", raw);
+      // 只差空格：先提醒，不算作答；补上空格再提交即算全对
+      if (!correct && nudgeSpacing(s, spaceNudges, raw, w.accepted ?? [])) return;
+      submitted = true;
       s.spell.lock();
       actionHandler = null; // 反馈期间按钮/Enter 不再响应
       queueAnswer("spell", raw);
-      applyResult(isCorrect(w, "spell", raw), raw);
+      applyResult(correct, raw);
     }
 
     // 主动揭示：action='reveal'（首次看答案记 Again；订正中的揭示记一次失败订正）。
@@ -452,8 +481,12 @@ function runDailySession(opened, confirmedDuringOpen) {
       if (activeItemId !== w.id || statusById.get(w.id) === "done") return nextCard();
       s.reveal.disabled = true;
       queueAnswer("reveal", null);
-      s.fb.innerHTML = `<div><span class="muted">👀 答案是：<span class="cmp">${escapeHtml(w.term)}</span></span>
-        <p><small>先记一次小失误，把它拼对就算订正成功！</small></p></div>`;
+      // 答案里的空格显示成圆点；词组再口头点一句，抄写订正时别再漏
+      const gap = w.term.includes(" ")
+        ? `<p><small>👀 单词之间的 · 就是空格，拼的时候别漏啦</small></p>`
+        : "";
+      s.fb.innerHTML = `<div><span class="muted">👀 答案是：<span class="cmp">${answerHtml(w.term)}</span></span>
+        ${gap}<p><small>先记一次小失误，把它拼对就算订正成功！</small></p></div>`;
       sfx.wrong();
       speak(w.term);
       s.spell.reset();
@@ -598,15 +631,21 @@ async function startMistakeSession() {
       s.action.textContent = "提交";
       s.wordcard.classList.remove("launch", "shake");
       s.spell.reset();
+      s.spell.showSpaceCue(needsSpace(w)); // 事前提醒：词组让空格键发光
       speak(w.term);
       let submitted = false;
+      const spaceNudges = { nudges: 0 };
+      // 与 judgeAccepted 同一张可接受拼写表（缺失时退回 term 本身）
+      const spellings = Array.isArray(w.accepted) && w.accepted.length ? w.accepted : [w.term];
 
       async function submit() {
         if (submitted) return; // ignore repeated submits (double Enter)
-        submitted = true;
         const raw = s.spell.value.trim();
-        s.spell.lock();
         const correct = judgeAccepted(w.accepted, w.term, raw);
+        // 只差空格：先提醒，不算作答；补上空格再提交即算全对
+        if (!correct && nudgeSpacing(s, spaceNudges, raw, spellings)) return;
+        submitted = true;
+        s.spell.lock();
         // 乐观 UI：本地判定先出反馈；练习日志后台并行上报（同 eventId 自动重试一次），
         // 失败只做非阻塞提示——绝不让网络问题打断练习节奏。
         recordPracticeAnswer({
@@ -636,8 +675,9 @@ async function startMistakeSession() {
           streak = 0;
           wrongTotal++;
           wrongCount[w.senseId] = (wrongCount[w.senseId] || 0) + 1;
-          const cmp = diffHtml(w.term.toLowerCase(), raw.toLowerCase());
-          s.fb.innerHTML = `<div><span class="bad">🚀 差一点点！正确：<span class="cmp">${cmp}</span></span></div>`;
+          const diff = diffResult(w.term.toLowerCase(), raw.toLowerCase());
+          s.fb.innerHTML = `<div><span class="bad">🚀 差一点点！正确：<span class="cmp">${diff.html}</span></span></div>`
+            + (diff.notice ? `<div><span class="nudge">🛰️ ${diff.notice}</span></div>` : "");
           s.wordcard.classList.add("shake");
           sfx.wrong();
           speak(w.term);

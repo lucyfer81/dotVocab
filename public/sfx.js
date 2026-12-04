@@ -32,6 +32,8 @@ export const sfx = {
   correct() { try { tone(660, 0, 0.12); tone(880, 0.1, 0.18); } catch {} },
   wrong()   { try { tone(196, 0, 0.22, "sawtooth", 0.07); tone(147, 0.14, 0.28, "sawtooth", 0.07); } catch {} },
   finish()  { try { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.13, 0.3)); } catch {} },
+  // 温和的「叮咚」：只差空格被提醒时用，不像答错音那么重
+  hint()    { try { tone(587, 0, 0.1, "sine", 0.08); tone(784, 0.1, 0.16, "sine", 0.08); } catch {} },
 };
 
 let unlocked = false;

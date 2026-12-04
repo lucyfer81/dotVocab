@@ -199,6 +199,46 @@ h1,h2,h3 { margin:0.4em 0; }
 .spell-kb-back { min-width: 64px; font-size: 24px; }
 #spell-keyboard-mode { min-height: 44px; }
 
+/* ---------- 空格提醒（2026-12-04）：词组约占词库 1/4，孩子常漏打空格 ----------
+   以前空格在屏幕上不可见：按了空格镜像毫无变化（词尾空白被折叠），漏打后
+   被判错也看不出错在哪。现在：空格显示成淡色圆点；带空格的题让空格键发光
+   （系统键盘下改为输入框右上角的小标签）；只差空格的提交先提醒、不判错。 */
+.sp { color: #9ca3af; }
+.spell-mirror .sp { padding: 0 .1em; }                 /* 圆点两侧留出空格的宽度 */
+.cmp b.bad.sp { color: var(--bad); background: rgba(255,123,114,.4); border-radius: 4px; } /* 缺的空格：红点红底 */
+
+/* 提醒语气：琥珀色，介于答对（绿）和答错（红）之间 */
+.fb .nudge { display: inline-block; color: #ffd166; animation: pop .4s; }
+
+/* 词形提示：每个字母一个琥珀色空格框（粗底方块），单词之间留出明显间隔 */
+.fb .shape { margin-top: 6px; color: #ffd166; font-size: 16px; }
+.fb .shape small { display: block; }
+.fb .shape .cmp { letter-spacing: normal; }
+.fb .shape .w { display: inline-block; margin: 8px 0 2px; }
+.fb .shape .w + .w { margin-left: 1em; }
+.fb .shape i {
+  display: inline-block; width: .66em; height: 1em; margin-right: .16em;
+  border-bottom: .16em solid currentColor;
+}
+
+/* 系统键盘模式的事前提醒：输入框右上角的小标签（keycap 画成一个迷你空格键） */
+.space-cue {
+  position: absolute; right: 12px; top: -13px; z-index: 2;
+  display: flex; align-items: center; gap: 6px;
+  padding: 2px 10px; border-radius: 999px;
+  background: var(--pri); color: #062033; font-size: 13px; font-weight: 800;
+  pointer-events: none; animation: pop .4s;
+}
+.space-cue[hidden] { display: none !important; }
+.space-cue .keycap { display: inline-block; width: 1.6em; height: .45em; border-radius: 3px; background: #062033; }
+.space-cue.flash { animation: pop .4s 3; }
+
+/* ABC 键盘：题目含空格时空格键呼吸发光；被提醒时急闪三下 */
+.spell-kb-key.spell-kb-glow { background: rgba(56,225,255,.3); animation: space-glow 1.6s ease-in-out infinite; }
+.spell-kb-key.spell-kb-flash { animation: space-flash .4s 3; }
+@keyframes space-glow { 50% { background: rgba(56,225,255,.65); box-shadow: 0 0 0 4px rgba(56,225,255,.35); } }
+@keyframes space-flash { 50% { background: #ffd166; box-shadow: 0 0 0 5px rgba(255,209,102,.6); } }
+
 /* 窄屏（手机竖屏）：7 列会挤到 48px 以下，降为 6 列；只改列数，按键 DOM
    顺序不变（字母页变 a–f/g–l/m–r/s–x/y–z，符号页顺序同样保持） */
 @media (max-width: 430px) {
