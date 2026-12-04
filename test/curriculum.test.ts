@@ -73,12 +73,23 @@ const BOOK_3A = [
   "",
 ].join("\n");
 
+const BOOK_3B = [
+  "# 三年级下 核心词汇",
+  "",
+  "| 序号 | 单元 | 单词 | 读音 | 词义 |",
+  "|---|---|---|---|---|",
+  "| 1 | Unit 1 | sport | | n. 体育运动 |",
+  "| 2 | Unit 2 | dinner | | n. 正餐 |",
+  "",
+].join("\n");
+
 const FILES: Record<string, string> = {
   "一年级上-核心词汇表.md": BOOK_1A,
   "一年级下-核心词汇表.md": BOOK_1X,
   "二年级上-核心词汇表.md": BOOK_2A,
   "二年级下-核心词汇表.md": BOOK_2X,
   "三年级上-核心词汇表.md": BOOK_3A,
+  "三年级下-核心词汇表.md": BOOK_3B,
 };
 
 const DIR = "fixture:英语单词";
@@ -115,8 +126,8 @@ const ADJUDICATED = {
   ],
 };
 
-describe("buildCurriculum 五册词表转换", () => {
-  it("按固定顺序返回五册", async () => {
+describe("buildCurriculum 六册词表转换", () => {
+  it("按固定顺序返回六册", async () => {
     const r = await buildCurriculum(DIR, {}, io(FILES));
     expect(r.books.map((b: any) => b.id)).toEqual(BOOK_SPECS.map((s: any) => s.id));
   });
@@ -259,7 +270,7 @@ describe("buildCurriculum 五册词表转换", () => {
     const r = await buildCurriculum(DIR, {}, io({ "一年级上-核心词汇表.md": BOOK_1A }));
     expect(r.books.map((b: any) => b.id)).toEqual(["一上"]);
     const missing = r.issues.filter((i: any) => i.type === "missing-book");
-    expect(missing).toHaveLength(4);
+    expect(missing).toHaveLength(5);
     expect(missing.every((i: any) => i.blocking)).toBe(true);
   });
 });

@@ -9971,6 +9971,1498 @@
           "row": 15
         }
       ]
+    },
+    {
+      "id": "三下",
+      "title": "三年级下",
+      "file": "三年级下-核心词汇表.md",
+      "entries": [
+        {
+          "senseKey": "sport@2a8523a0",
+          "term": "sport",
+          "meaning": "n. 体育运动",
+          "accepted": [
+            "sport"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 1
+        },
+        {
+          "senseKey": "jump@84763eb3",
+          "term": "jump",
+          "meaning": "v. 跳跃",
+          "accepted": [
+            "jump"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 2
+        },
+        {
+          "senseKey": "far@743d8593",
+          "term": "far",
+          "meaning": "adv. 远",
+          "accepted": [
+            "far"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 3
+        },
+        {
+          "senseKey": "run@eb9ddf51",
+          "term": "run",
+          "meaning": "v. 跑；奔跑",
+          "accepted": [
+            "run"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 4
+        },
+        {
+          "senseKey": "fast@4907d246",
+          "term": "fast",
+          "meaning": "adv. 快；迅速",
+          "accepted": [
+            "fast"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 5
+        },
+        {
+          "senseKey": "play volleyball@94bd5e93",
+          "term": "play volleyball",
+          "meaning": "打排球",
+          "accepted": [
+            "play volleyball"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 6
+        },
+        {
+          "senseKey": "play ping-pong@77079e55",
+          "term": "play ping-pong",
+          "meaning": "打乒乓球",
+          "accepted": [
+            "play ping-pong"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 7
+        },
+        {
+          "senseKey": "healthy@07740ab5",
+          "term": "healthy",
+          "meaning": "adj. 健康的；健壮的",
+          "accepted": [
+            "healthy"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 8
+        },
+        {
+          "senseKey": "play basketball@c2a812b8",
+          "term": "play basketball",
+          "meaning": "打篮球",
+          "accepted": [
+            "play basketball"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 9
+        },
+        {
+          "senseKey": "throw@76aadc74",
+          "term": "throw",
+          "meaning": "v. 投；抛",
+          "accepted": [
+            "throw"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 10
+        },
+        {
+          "senseKey": "catch@672ac2d8",
+          "term": "catch",
+          "meaning": "v. 接住",
+          "accepted": [
+            "catch"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 11
+        },
+        {
+          "senseKey": "take part@0ea2851d",
+          "term": "take part",
+          "meaning": "参与",
+          "accepted": [
+            "take part"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 12
+        },
+        {
+          "senseKey": "win@c227827a",
+          "term": "win",
+          "meaning": "v. 获胜",
+          "accepted": [
+            "win"
+          ],
+          "book": "三下",
+          "unit": 1,
+          "row": 13
+        },
+        {
+          "senseKey": "home@2bea3812",
+          "term": "home",
+          "meaning": "adv. 到家；在家",
+          "accepted": [
+            "home"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 1
+        },
+        {
+          "senseKey": "toy car@143d385c",
+          "term": "toy car",
+          "meaning": "玩具汽车",
+          "accepted": [
+            "toy car"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 2
+        },
+        {
+          "senseKey": "in@cfe7b4a2",
+          "term": "in",
+          "meaning": "prep. 在……内；在……中",
+          "accepted": [
+            "in"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 3
+        },
+        {
+          "senseKey": "on@0923eb27",
+          "term": "on",
+          "meaning": "prep. （覆盖、附着）在……上",
+          "accepted": [
+            "on"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 4
+        },
+        {
+          "senseKey": "bookshelf@743faffc",
+          "term": "bookshelf",
+          "meaning": "n. 书架",
+          "accepted": [
+            "bookshelf"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 5
+        },
+        {
+          "senseKey": "behind@f5e4b23e",
+          "term": "behind",
+          "meaning": "prep. 在（或向）……的后面",
+          "accepted": [
+            "behind"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 6
+        },
+        {
+          "senseKey": "under@d035b6e2",
+          "term": "under",
+          "meaning": "prep. 在（或到、通过）……下面",
+          "accepted": [
+            "under"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 7
+        },
+        {
+          "senseKey": "tidy@ce0a5230",
+          "term": "tidy",
+          "meaning": "adj. 整洁的；整齐的",
+          "accepted": [
+            "tidy"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 8
+        },
+        {
+          "senseKey": "schoolbag@4b093df4",
+          "term": "schoolbag",
+          "meaning": "n. 书包",
+          "accepted": [
+            "schoolbag"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 9
+        },
+        {
+          "senseKey": "coloured pencil@5c900f47",
+          "term": "coloured pencil",
+          "meaning": "n. 彩色铅笔",
+          "accepted": [
+            "coloured pencil"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 10
+        },
+        {
+          "senseKey": "pencil case@51c84060",
+          "term": "pencil case",
+          "meaning": "n. 铅笔盒；铅笔袋",
+          "accepted": [
+            "pencil case"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 11
+        },
+        {
+          "senseKey": "storybook@7fa5c213",
+          "term": "storybook",
+          "meaning": "n. 儿童故事书",
+          "accepted": [
+            "storybook"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 12
+        },
+        {
+          "senseKey": "dinner@e339c131",
+          "term": "dinner",
+          "meaning": "n. （中午或晚上吃的）正餐",
+          "accepted": [
+            "dinner"
+          ],
+          "book": "三下",
+          "unit": 2,
+          "row": 13
+        },
+        {
+          "senseKey": "cute@265213e3",
+          "term": "cute",
+          "meaning": "adj. 可爱的",
+          "accepted": [
+            "cute"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 1
+        },
+        {
+          "senseKey": "insect@4b22443a",
+          "term": "insect",
+          "meaning": "n. 昆虫",
+          "accepted": [
+            "insect"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 2
+        },
+        {
+          "senseKey": "wing@e8d70f4a",
+          "term": "wing",
+          "meaning": "n. （鸟、昆虫或蝙蝠的）翅膀",
+          "accepted": [
+            "wing"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 3
+        },
+        {
+          "senseKey": "leg@d9827d68",
+          "term": "leg",
+          "meaning": "n. 腿",
+          "accepted": [
+            "leg"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 4
+        },
+        {
+          "senseKey": "body@6a13366a",
+          "term": "body",
+          "meaning": "n. 身体；躯体",
+          "accepted": [
+            "body"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 5
+        },
+        {
+          "senseKey": "bee@d47a10f1",
+          "term": "bee",
+          "meaning": "n. 蜜蜂",
+          "accepted": [
+            "bee"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 6
+        },
+        {
+          "senseKey": "buzz@6458a34f",
+          "term": "buzz",
+          "meaning": "v. 发出嗡嗡声",
+          "accepted": [
+            "buzz"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 7
+        },
+        {
+          "senseKey": "butterfly@7f288586",
+          "term": "butterfly",
+          "meaning": "n. 蝴蝶",
+          "accepted": [
+            "butterfly"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 8
+        },
+        {
+          "senseKey": "flap@4c0a7dfb",
+          "term": "flap",
+          "meaning": "v. 振（翅）",
+          "accepted": [
+            "flap"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 9
+        },
+        {
+          "senseKey": "ant@fe32d34b",
+          "term": "ant",
+          "meaning": "n. 蚂蚁",
+          "accepted": [
+            "ant"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 10
+        },
+        {
+          "senseKey": "march@fabb2b3f",
+          "term": "march",
+          "meaning": "v. 齐步走；行进",
+          "accepted": [
+            "march"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 11
+        },
+        {
+          "senseKey": "how many@004baefd",
+          "term": "how many",
+          "meaning": "多少",
+          "accepted": [
+            "how many"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 12
+        },
+        {
+          "senseKey": "stick@ad0a8db2",
+          "term": "stick",
+          "meaning": "n. 条状物；棍状物",
+          "accepted": [
+            "stick"
+          ],
+          "book": "三下",
+          "unit": 3,
+          "row": 13
+        },
+        {
+          "senseKey": "peach stone@0f6c13e6",
+          "term": "peach stone",
+          "meaning": "桃核",
+          "accepted": [
+            "peach stone"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 1
+        },
+        {
+          "senseKey": "soil@156df2ed",
+          "term": "soil",
+          "meaning": "n. 土壤",
+          "accepted": [
+            "soil"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 2
+        },
+        {
+          "senseKey": "brown@0c15fb1c",
+          "term": "brown",
+          "meaning": "adj. 棕色的；褐色的",
+          "accepted": [
+            "brown"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 3
+        },
+        {
+          "senseKey": "turn into@670eea38",
+          "term": "turn into",
+          "meaning": "变成",
+          "accepted": [
+            "turn into"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 4
+        },
+        {
+          "senseKey": "tree@5c880e5c",
+          "term": "tree",
+          "meaning": "n. 树；树木",
+          "accepted": [
+            "tree"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 5
+        },
+        {
+          "senseKey": "leaf@85ecca9b",
+          "term": "leaf",
+          "meaning": "n. 叶子（复数 leaves）",
+          "accepted": [
+            "leaf"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 6
+        },
+        {
+          "senseKey": "pink@41a94c1b",
+          "term": "pink",
+          "meaning": "adj. 粉红色的",
+          "accepted": [
+            "pink"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 7
+        },
+        {
+          "senseKey": "peach@2cb80521",
+          "term": "peach",
+          "meaning": "n. 桃子",
+          "accepted": [
+            "peach"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 8
+        },
+        {
+          "senseKey": "seed@ddcfa795",
+          "term": "seed",
+          "meaning": "n. 种子",
+          "accepted": [
+            "seed"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 9
+        },
+        {
+          "senseKey": "sun@04788996",
+          "term": "sun",
+          "meaning": "n. 太阳",
+          "accepted": [
+            "sun"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 10
+        },
+        {
+          "senseKey": "farmer@179abcbd",
+          "term": "farmer",
+          "meaning": "n. 农民",
+          "accepted": [
+            "farmer"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 11
+        },
+        {
+          "senseKey": "seedling@d79bbd66",
+          "term": "seedling",
+          "meaning": "n. 秧苗；幼苗",
+          "accepted": [
+            "seedling"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 12
+        },
+        {
+          "senseKey": "slowly@1c65e2b7",
+          "term": "slowly",
+          "meaning": "adv. 缓慢地",
+          "accepted": [
+            "slowly"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 13
+        },
+        {
+          "senseKey": "dead@12f0f59f",
+          "term": "dead",
+          "meaning": "adj. 枯萎的",
+          "accepted": [
+            "dead"
+          ],
+          "book": "三下",
+          "unit": 4,
+          "row": 14
+        },
+        {
+          "senseKey": "hobby@66265604",
+          "term": "hobby",
+          "meaning": "n. 业余爱好",
+          "accepted": [
+            "hobby"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 1
+        },
+        {
+          "senseKey": "draw a picture@8dbcd18c",
+          "term": "draw a picture",
+          "meaning": "画画",
+          "accepted": [
+            "draw a picture"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 2
+        },
+        {
+          "senseKey": "fly a kite@27fd8887",
+          "term": "fly a kite",
+          "meaning": "放风筝",
+          "accepted": [
+            "fly a kite"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 3
+        },
+        {
+          "senseKey": "take a photo@714898d3",
+          "term": "take a photo",
+          "meaning": "拍照",
+          "accepted": [
+            "take a photo"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 4
+        },
+        {
+          "senseKey": "favourite@0b4523e6",
+          "term": "favourite",
+          "meaning": "adj. 最喜爱的",
+          "accepted": [
+            "favourite"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 5
+        },
+        {
+          "senseKey": "free@3c392c4c",
+          "term": "free",
+          "meaning": "adj. 空闲的",
+          "accepted": [
+            "free"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 6
+        },
+        {
+          "senseKey": "collect@edeea407",
+          "term": "collect",
+          "meaning": "v. 收集；采集",
+          "accepted": [
+            "collect"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 7
+        },
+        {
+          "senseKey": "repair things@df70fb76",
+          "term": "repair things",
+          "meaning": "修理东西",
+          "accepted": [
+            "repair things"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 8
+        },
+        {
+          "senseKey": "of course@f3089906",
+          "term": "of course",
+          "meaning": "（强调所说的话属实或正确）当然",
+          "accepted": [
+            "of course"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 9
+        },
+        {
+          "senseKey": "listen to music@7d0e8ecb",
+          "term": "listen to music",
+          "meaning": "听音乐",
+          "accepted": [
+            "listen to music"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 10
+        },
+        {
+          "senseKey": "camp@08c0f98c",
+          "term": "camp",
+          "meaning": "v. 宿营；露营",
+          "accepted": [
+            "camp"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 11
+        },
+        {
+          "senseKey": "play baseball@d24614b7",
+          "term": "play baseball",
+          "meaning": "打棒球",
+          "accepted": [
+            "play baseball"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 12
+        },
+        {
+          "senseKey": "popular@b8f44971",
+          "term": "popular",
+          "meaning": "adj. 大众喜爱的；广受欢迎的",
+          "accepted": [
+            "popular"
+          ],
+          "book": "三下",
+          "unit": 5,
+          "row": 13
+        },
+        {
+          "senseKey": "wonderful@f2e31be0",
+          "term": "wonderful",
+          "meaning": "adj. 精彩的；令人高兴的",
+          "accepted": [
+            "wonderful"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 1
+        },
+        {
+          "senseKey": "team@d229e275",
+          "term": "team",
+          "meaning": "n. （一起工作的）组",
+          "accepted": [
+            "team"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 2
+        },
+        {
+          "senseKey": "sweep the floor@a96fc309",
+          "term": "sweep the floor",
+          "meaning": "扫地",
+          "accepted": [
+            "sweep the floor"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 3
+        },
+        {
+          "senseKey": "blackboard@8bfddb04",
+          "term": "blackboard",
+          "meaning": "n. 黑板",
+          "accepted": [
+            "blackboard"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 4
+        },
+        {
+          "senseKey": "clean the desk@1ca44b33",
+          "term": "clean the desk",
+          "meaning": "清理课桌",
+          "accepted": [
+            "clean the desk"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 5
+        },
+        {
+          "senseKey": "window@a270be8b",
+          "term": "window",
+          "meaning": "n. 窗户；窗玻璃",
+          "accepted": [
+            "window"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 6
+        },
+        {
+          "senseKey": "move the chair@6bb2d7f3",
+          "term": "move the chair",
+          "meaning": "搬椅子",
+          "accepted": [
+            "move the chair"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 7
+        },
+        {
+          "senseKey": "together@24b871b9",
+          "term": "together",
+          "meaning": "adv. 在一起",
+          "accepted": [
+            "together"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 8
+        },
+        {
+          "senseKey": "computer@1205921d",
+          "term": "computer",
+          "meaning": "n. 计算机；电脑",
+          "accepted": [
+            "computer"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 9
+        },
+        {
+          "senseKey": "voice@d7a05538",
+          "term": "voice",
+          "meaning": "n. 声音",
+          "accepted": [
+            "voice"
+          ],
+          "book": "三下",
+          "unit": 6,
+          "row": 10
+        },
+        {
+          "senseKey": "monitor@99788054",
+          "term": "monitor",
+          "meaning": "n. 班代表；班长",
+          "accepted": [
+            "monitor"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 1
+        },
+        {
+          "senseKey": "look after the plants@d09e287a",
+          "term": "look after the plants",
+          "meaning": "照顾植物",
+          "accepted": [
+            "look after the plants"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 2
+        },
+        {
+          "senseKey": "hand out lunch@8a0dcb51",
+          "term": "hand out lunch",
+          "meaning": "分发午餐",
+          "accepted": [
+            "hand out lunch"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 3
+        },
+        {
+          "senseKey": "open the door@5e3ba79a",
+          "term": "open the door",
+          "meaning": "开门",
+          "accepted": [
+            "open the door"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 4
+        },
+        {
+          "senseKey": "close the door@68c6b02b",
+          "term": "close the door",
+          "meaning": "关门",
+          "accepted": [
+            "close the door"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 5
+        },
+        {
+          "senseKey": "turn on the light@98af3ab5",
+          "term": "turn on the light",
+          "meaning": "开灯",
+          "accepted": [
+            "turn on the light"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 6
+        },
+        {
+          "senseKey": "turn off the light@497aa026",
+          "term": "turn off the light",
+          "meaning": "关灯",
+          "accepted": [
+            "turn off the light"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 7
+        },
+        {
+          "senseKey": "fill in a form@1508c67e",
+          "term": "fill in a form",
+          "meaning": "填写表格",
+          "accepted": [
+            "fill in a form"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 8
+        },
+        {
+          "senseKey": "friday@7ba249f8",
+          "term": "Friday",
+          "meaning": "n. 星期五",
+          "accepted": [
+            "friday"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 9
+        },
+        {
+          "senseKey": "willing@e90cf7bb",
+          "term": "willing",
+          "meaning": "adj. 乐于帮助的；自愿的",
+          "accepted": [
+            "willing"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 10
+        },
+        {
+          "senseKey": "heart@52b731b0",
+          "term": "heart",
+          "meaning": "n. 心",
+          "accepted": [
+            "heart"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 11
+        },
+        {
+          "senseKey": "come on@6b009c05",
+          "term": "come on",
+          "meaning": "加油",
+          "accepted": [
+            "come on"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 12
+        },
+        {
+          "senseKey": "nothing@a57327d3",
+          "term": "nothing",
+          "meaning": "pron. 没有什么；没有一件东西",
+          "accepted": [
+            "nothing"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 13
+        },
+        {
+          "senseKey": "upset@4827c12a",
+          "term": "upset",
+          "meaning": "adj. 难过的；沮丧的",
+          "accepted": [
+            "upset"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 14
+        },
+        {
+          "senseKey": "fresh@7af04c3b",
+          "term": "fresh",
+          "meaning": "adj. 清新的",
+          "accepted": [
+            "fresh"
+          ],
+          "book": "三下",
+          "unit": 7,
+          "row": 15
+        },
+        {
+          "senseKey": "travel@d900a258",
+          "term": "travel",
+          "meaning": "n. 旅行",
+          "accepted": [
+            "travel"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 1
+        },
+        {
+          "senseKey": "train@ae3ab01c",
+          "term": "train",
+          "meaning": "n. 火车；列车",
+          "accepted": [
+            "train"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 2
+        },
+        {
+          "senseKey": "outside@acea7f0d",
+          "term": "outside",
+          "meaning": "adv. 在外面；向外面",
+          "accepted": [
+            "outside"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 3
+        },
+        {
+          "senseKey": "plane@d9e76c61",
+          "term": "plane",
+          "meaning": "n. 飞机",
+          "accepted": [
+            "plane"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 4
+        },
+        {
+          "senseKey": "ship@23b4ec3f",
+          "term": "ship",
+          "meaning": "n. （大）船；舰",
+          "accepted": [
+            "ship"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 5
+        },
+        {
+          "senseKey": "big@988a4b71",
+          "term": "big",
+          "meaning": "adj. （体积、程度、数量等）大的",
+          "accepted": [
+            "big"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 6
+        },
+        {
+          "senseKey": "the great wall@59f17e3f",
+          "term": "the Great Wall",
+          "meaning": "万里长城",
+          "accepted": [
+            "the great wall"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 7
+        },
+        {
+          "senseKey": "west lake@4cabcf8e",
+          "term": "West Lake",
+          "meaning": "西湖",
+          "accepted": [
+            "west lake"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 8
+        },
+        {
+          "senseKey": "capital@42f6329e",
+          "term": "capital",
+          "meaning": "n. 首都",
+          "accepted": [
+            "capital"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 9
+        },
+        {
+          "senseKey": "the palace museum@0d4eed81",
+          "term": "the Palace Museum",
+          "meaning": "故宫博物院",
+          "accepted": [
+            "the palace museum"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 10
+        },
+        {
+          "senseKey": "city@768760ce",
+          "term": "city",
+          "meaning": "n. 都市；城市",
+          "accepted": [
+            "city"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 11
+        },
+        {
+          "senseKey": "the huangpu river@2e1c67e7",
+          "term": "the Huangpu River",
+          "meaning": "黄浦江",
+          "accepted": [
+            "the huangpu river"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 12
+        },
+        {
+          "senseKey": "london@dce4e7b5",
+          "term": "London",
+          "meaning": "伦敦",
+          "accepted": [
+            "london"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 13
+        },
+        {
+          "senseKey": "big ben@e6545e00",
+          "term": "Big Ben",
+          "meaning": "大本钟",
+          "accepted": [
+            "big ben"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 14
+        },
+        {
+          "senseKey": "the eiffel tower@f9d3add0",
+          "term": "the Eiffel Tower",
+          "meaning": "埃菲尔铁塔",
+          "accepted": [
+            "the eiffel tower"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 15
+        },
+        {
+          "senseKey": "paris@56ca0a36",
+          "term": "Paris",
+          "meaning": "巴黎",
+          "accepted": [
+            "paris"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 16
+        },
+        {
+          "senseKey": "postcard@ae9e31f9",
+          "term": "postcard",
+          "meaning": "n. 明信片",
+          "accepted": [
+            "postcard"
+          ],
+          "book": "三下",
+          "unit": 8,
+          "row": 17
+        },
+        {
+          "senseKey": "birthday@f9df86e8",
+          "term": "birthday",
+          "meaning": "n. 生日",
+          "accepted": [
+            "birthday"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 1
+        },
+        {
+          "senseKey": "show thanks@9583f654",
+          "term": "show thanks",
+          "meaning": "表示感谢",
+          "accepted": [
+            "show thanks"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 2
+        },
+        {
+          "senseKey": "thank you@f23ce630",
+          "term": "thank you",
+          "meaning": "excl. （表示感激）谢谢你",
+          "accepted": [
+            "thank you"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 3
+        },
+        {
+          "senseKey": "dear@e17691bd",
+          "term": "dear",
+          "meaning": "adj. 亲爱的",
+          "accepted": [
+            "dear"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 4
+        },
+        {
+          "senseKey": "cheer up@fe99a9d3",
+          "term": "cheer up",
+          "meaning": "振奋起来",
+          "accepted": [
+            "cheer up"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 5
+        },
+        {
+          "senseKey": "raise up@46a8b32b",
+          "term": "raise up",
+          "meaning": "举起",
+          "accepted": [
+            "raise up"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 6
+        },
+        {
+          "senseKey": "album@9181ce2e",
+          "term": "album",
+          "meaning": "n. 相册；影集",
+          "accepted": [
+            "album"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 7
+        },
+        {
+          "senseKey": "volunteer@2ad5b357",
+          "term": "volunteer",
+          "meaning": "n. 义务工作者；志愿者",
+          "accepted": [
+            "volunteer"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 8
+        },
+        {
+          "senseKey": "wish ... all the best@1926bf0d",
+          "term": "wish ... all the best",
+          "meaning": "祝……一切顺利",
+          "accepted": [
+            "wish ... all the best"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 9
+        },
+        {
+          "senseKey": "thank you card@5a77a90a",
+          "term": "thank you card",
+          "meaning": "感谢卡",
+          "accepted": [
+            "thank you card"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 10
+        },
+        {
+          "senseKey": "help@ede38c5d",
+          "term": "help",
+          "meaning": "v. 帮助；n. 帮助",
+          "accepted": [
+            "help"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 11
+        },
+        {
+          "senseKey": "stair@5bda3737",
+          "term": "stair",
+          "meaning": "n. 楼梯",
+          "accepted": [
+            "stair"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 12
+        },
+        {
+          "senseKey": "foot@98b8381f",
+          "term": "foot",
+          "meaning": "n. 脚；足",
+          "accepted": [
+            "foot"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 13
+        },
+        {
+          "senseKey": "hurt@befd3050",
+          "term": "hurt",
+          "meaning": "v. （使）疼痛，受伤",
+          "accepted": [
+            "hurt"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 14
+        },
+        {
+          "senseKey": "toilet@8250414c",
+          "term": "toilet",
+          "meaning": "n. 厕所；洗手间",
+          "accepted": [
+            "toilet"
+          ],
+          "book": "三下",
+          "unit": 9,
+          "row": 15
+        },
+        {
+          "senseKey": "get out of@acbae908",
+          "term": "get out of",
+          "meaning": "离开（某地）；从……出来",
+          "accepted": [
+            "get out of"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 1
+        },
+        {
+          "senseKey": "call 119@61247e10",
+          "term": "call 119",
+          "meaning": "拨打119电话",
+          "accepted": [
+            "call 119"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 2
+        },
+        {
+          "senseKey": "firefighter@89a1c08b",
+          "term": "firefighter",
+          "meaning": "n. 消防队员",
+          "accepted": [
+            "firefighter"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 3
+        },
+        {
+          "senseKey": "put out the fire@515fecb9",
+          "term": "put out the fire",
+          "meaning": "灭火",
+          "accepted": [
+            "put out the fire"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 4
+        },
+        {
+          "senseKey": "swimming pool@a804f06d",
+          "term": "swimming pool",
+          "meaning": "n. 游泳池",
+          "accepted": [
+            "swimming pool"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 5
+        },
+        {
+          "senseKey": "rubber ring@b92c560c",
+          "term": "rubber ring",
+          "meaning": "游泳圈",
+          "accepted": [
+            "rubber ring"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 6
+        },
+        {
+          "senseKey": "adult@4c0adce3",
+          "term": "adult",
+          "meaning": "n. 成年人",
+          "accepted": [
+            "adult"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 7
+        },
+        {
+          "senseKey": "must@434a98aa",
+          "term": "must",
+          "meaning": "modal v. （表示必要或很重要）必须",
+          "accepted": [
+            "must"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 8
+        },
+        {
+          "senseKey": "safe@67b50078",
+          "term": "safe",
+          "meaning": "adj. 处境（或情况）安全的",
+          "accepted": [
+            "safe"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 9
+        },
+        {
+          "senseKey": "near@86933fe7",
+          "term": "near",
+          "meaning": "prep. 在……附近；靠近",
+          "accepted": [
+            "near"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 10
+        },
+        {
+          "senseKey": "remember@4e1b4b6c",
+          "term": "remember",
+          "meaning": "v. 记住；记着",
+          "accepted": [
+            "remember"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 11
+        },
+        {
+          "senseKey": "save@c6cdfc19",
+          "term": "save",
+          "meaning": "v. 挽救；救助",
+          "accepted": [
+            "save"
+          ],
+          "book": "三下",
+          "unit": 10,
+          "row": 12
+        }
+      ]
     }
   ]
 }

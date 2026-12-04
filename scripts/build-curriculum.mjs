@@ -1,4 +1,4 @@
-// 离线生成五册教材核心词汇清单（共享词池导入数据）。
+// 离线生成六册教材核心词汇清单（共享词池导入数据）。
 //
 // 设计依据：docs/superpowers/specs/2026-11-22-shared-pool-fsrs-design.md
 // 任务来源：docs/superpowers/plans/2026-11-22-shared-pool-fsrs.md 任务 1
@@ -11,7 +11,7 @@
 //             --overrides <path>（默认 data/curriculum/overrides.json）
 //             --out <path>（默认 data/curriculum/books.json）
 //
-// 五份指定 Markdown 表按序号、单元、单词、读音、词义排列；Starter 编为 0。
+// 六份指定 Markdown 表按序号、单元、单词、读音、词义排列；Starter 编为 0。
 // 保留非粗体词和短语，排除附录。兼容单元标题下的两列词表。
 // 本模块顶层不依赖任何 Node 内置模块，可在 vitest workers 池中导入；
 // 文件 IO 默认实现在函数内动态 import("node:fs")，仅真实 Node CLI 使用。
@@ -22,6 +22,7 @@ export const BOOK_SPECS = [
   { id: "二上", title: "二年级上", file: "二年级上-核心词汇表.md" },
   { id: "二下", title: "二年级下", file: "二年级下-核心词汇表.md" },
   { id: "三上", title: "三年级上", file: "三年级上-核心词汇表.md" },
+  { id: "三下", title: "三年级下", file: "三年级下-核心词汇表.md" },
 ];
 
 export const SOURCE_LABEL = "working-vault/30-Resources/小学资源/英语单词";

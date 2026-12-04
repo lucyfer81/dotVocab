@@ -60,7 +60,7 @@
    逐文件 execute），确认 `d1_migrations` 有 0003 记录、旧四表已清零、新表已建。
 4. **装载教材**：`node scripts/build-curriculum-sql.mjs > /tmp/opencode/curriculum-<时间戳>.sql`
    → execute 进演练库（重复执行一次验证幂等）。
-5. **数量对账**（见第 6 节 SQL）：52 单元 / 722 词义 / 903 关联；再跑
+5. **数量对账**（见第 6 节 SQL）：62 单元 / 840 词义 / 1038 关联（2026-12-04 增补三下，原 52/722/903）；再跑
    `node scripts/build-curriculum.mjs --check` 确认 books.json 与词表源一致。
 6. **切换验证**：两人从零开始、空池无任务、加池后首份清单全为新词、次日复习+新词
    （自动化版本即 `npm test -- test/cutover.test.ts`；演练库上可用页面/接口复验一遍）。
@@ -150,7 +150,8 @@ npx wrangler d1 execute <生产库名> --remote --file /tmp/opencode/curriculum-
 
 在 `<生产库名>` 上执行第 6 节对账 SQL：
 
-- [ ] curriculum_units = **52**、curriculum_senses = **722**、curriculum_unit_senses = **903**；
+- [ ] curriculum_units = **62**、curriculum_senses = **840**、curriculum_unit_senses = **1038**
+  （2026-12-04 增补三下后的验收数；随词表增补更新）；
 - [ ] `pool_units` 为空（开放单元由管理页在切换后逐步加入）；
 - [ ] `user_word_state/user_unit_word_seen/wrong_answer_events/user_stats` 均为 0 行；
 - [ ] `users` 仍为 2 行（孩子账号保留）。
@@ -208,7 +209,7 @@ npx wrangler d1 time-travel restore <生产库名> --timestamp="<切换前时刻
 ## 6. 附：对账 SQL 速查
 
 ```sql
--- 教材数量（期望 52 / 722 / 903）
+-- 教材数量（期望 62 / 840 / 1038，2026-12-04 增补三下后）
 SELECT (SELECT COUNT(*) FROM curriculum_units)        AS units,
        (SELECT COUNT(*) FROM curriculum_senses)       AS senses,
        (SELECT COUNT(*) FROM curriculum_unit_senses)  AS links;
