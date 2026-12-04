@@ -1,5 +1,7 @@
 // Pure helpers for the spelling input. No DOM dependencies — safe to unit-test
 // under the vitest workers pool. Imported by app.js (browser) and the test.
+import { ELLIPSIS_PATTERN } from "./daily-judge.js";
+
 export function escapeHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
@@ -11,9 +13,13 @@ export function escapeHtml(s) {
 // 很容易以为空格键没反应而干脆不打；漏打被判错后也看不出自己错在哪。
 export const SPACE_GLYPH = "·";
 
-// 只能用于已经 escapeHtml 过的文本：空格不涉及 HTML 转义，替换是安全的。
+// 只接收已经 escapeHtml 过的文本，保留省略号原字符。
+function visibleEllipsesHtml(escaped) {
+  return escaped.replace(ELLIPSIS_PATTERN, '<span class="dots">$&</span>');
+}
+
 function visibleSpacesHtml(escaped) {
-  return escaped.replace(/ /g, `<span class="sp">${SPACE_GLYPH}</span>`);
+  return escaped.split(" ").map(visibleEllipsesHtml).join(`<span class="sp">${SPACE_GLYPH}</span>`);
 }
 
 export function shouldRejectInputType(t) {
@@ -88,14 +94,19 @@ export function diffResult(answer, given) {
 
   const missingSpaces = ops.filter((op) => op.type === "del" && op.ch === " ").length;
   const extraSpaces = extraChars.filter((ch) => ch === " ").length;
-  let html = ops.filter((op) => op.type !== "ins").map((op) => {
+  const dots = new Set();
+  for (const { 0: run, index } of a.matchAll(ELLIPSIS_PATTERN)) {
+    for (let offset = 0; offset < run.length; offset++) dots.add(index + offset);
+  }
+  let html = ops.filter((op) => op.type !== "ins").map((op, index) => {
     const state = op.type === "ok" ? "ok" : "bad";
     return op.ch === " "
       ? `<b class="${state} sp">${SPACE_GLYPH}</b>`
-      : `<b class="${state}">${escapeHtml(op.ch)}</b>`;
+      : `<b class="${state}${dots.has(index) ? " dots" : ""}">${escapeHtml(op.ch)}</b>`;
   }).join("");
   if (extraChars.length) {
-    html += `<b class="bad extra">${escapeHtml(extraChars.join("")).replace(/ /g, SPACE_GLYPH)}</b>`;
+    const extra = visibleEllipsesHtml(escapeHtml(extraChars.join("")).replace(/ /g, SPACE_GLYPH));
+    html += `<b class="bad extra">${extra}</b>`;
   }
   let notice = "";
   if (missingSpaces && extraSpaces) notice = "空格的位置不对";
@@ -123,7 +134,7 @@ export function spaceIssue(target, rawAnswer) {
 export function wordShapeHtml(target) {
   return String(target).trim().toLowerCase().split(/ +/).map((word) => {
     const slots = [...word].map((ch) => (/^[a-z0-9]$/.test(ch) ? "<i></i>" : escapeHtml(ch))).join("");
-    return `<span class="w">${slots}</span>`;
+    return `<span class="w">${visibleEllipsesHtml(slots)}</span>`;
   }).join("");
 }
 

@@ -1,3 +1,9 @@
+export const ELLIPSIS_PATTERN = /\.{3,}|…/g;
+
+export function withoutEllipses(text) {
+  return text.replace(ELLIPSIS_PATTERN, " ").replace(/ +/g, " ").trim();
+}
+
 export function normalizeDailyAnswer(action, answer) {
   return action === "spell" && answer != null
     ? answer.trim().toLowerCase().slice(0, 100)
@@ -14,8 +20,10 @@ export function parseDailySpellings(json) {
 }
 
 export function matchesDailySpelling(normalizedAnswer, spellings) {
-  return normalizedAnswer != null && spellings.some(
-    (spelling) => spelling.trim().toLowerCase() === normalizedAnswer,
+  if (normalizedAnswer == null) return false;
+  const answer = withoutEllipses(normalizedAnswer).toLowerCase();
+  return answer !== "" && spellings.some(
+    (spelling) => withoutEllipses(spelling).toLowerCase() === answer,
   );
 }
 
@@ -25,13 +33,13 @@ export function matchesDailySpelling(normalizedAnswer, spellings) {
 // 即按全对判定。服务端判定（matchesDailySpelling）不因此放宽。
 export function spacingOnlyTarget(rawAnswer, spellings) {
   if (typeof rawAnswer !== "string") return null;
-  const answer = rawAnswer.trim().toLowerCase();
+  const answer = withoutEllipses(rawAnswer).toLowerCase();
   const squash = (s) => s.replace(/ /g, "");
   const typed = squash(answer);
   if (!typed) return null;
   const expected = (Array.isArray(spellings) ? spellings : [])
     .filter((spelling) => typeof spelling === "string")
-    .map((spelling) => spelling.trim().toLowerCase());
+    .map((spelling) => withoutEllipses(spelling).toLowerCase());
   if (expected.includes(answer)) return null;
   return expected.find((spelling) => squash(spelling) === typed) ?? null;
 }

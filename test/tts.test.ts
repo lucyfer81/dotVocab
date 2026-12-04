@@ -2,6 +2,10 @@ import { describe, it, expect, vi } from "vitest";
 import { SELF, env } from "cloudflare:test";
 import { validateTerm, validateLang, cacheKey, escapeXml, makeAzureProvider, AZURE_PROVIDER_NAME, synthesizeWithCache, type TtsProvider } from "../src/tts";
 
+declare module "cloudflare:test" {
+  interface ProvidedEnv { AUDIO: KVNamespace }
+}
+
 describe("validateTerm", () => {
   it("returns null for missing / empty / whitespace", () => {
     expect(validateTerm(undefined)).toBeNull();

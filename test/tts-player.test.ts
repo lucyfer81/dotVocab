@@ -101,6 +101,25 @@ describe("tts player", () => {
     await p;
   });
 
+  it("uses the same ellipsis-free term for prefetch, playback and speech fallback", async () => {
+    const urls: string[] = [];
+    const { player, audio, synth } = makeEnv({
+      fetchImpl: async (url) => {
+        urls.push(url);
+        return new Response("audio");
+      },
+      createObjectURL: () => "blob:put-back",
+    });
+    await player.prefetch(["put ... back"]);
+    expect(urls).toEqual(["/api/tts?term=put%20back&lang=en-US"]);
+    const p = player.speak("put… back");
+    expect(audio.src).toBe("blob:put-back");
+    audio.dispatch("error");
+    expect(synth?.utterances[0].text).toBe("put back");
+    synth?.utterances[0].onend?.();
+    await p;
+  });
+
   it("resolves speak() via timeout cap when nothing fires, and pauses audio so late playback cannot bleed into the next word", async () => {
     const { player, audio, timers } = makeEnv();
     const p = player.speak("cat");

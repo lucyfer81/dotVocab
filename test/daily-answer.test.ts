@@ -160,6 +160,24 @@ describe("每日作答 POST /api/daily/answer", () => {
     expect((await answerJson(ok)).applied).toBe(true);
   });
 
+  it("句型省略号可以不输入：put back 首答正确且卡片按 Good 推进", async () => {
+    const userId = 399;
+    const senseId = "put ... back@cb766846";
+    const now = Date.now();
+    vi.setSystemTime(now);
+    await seedUser(userId, "句型模板");
+    await seedSense(senseId, "put ... back", "把……放回去", ["put ... back"]);
+    const listId = await seedList(userId, dayStr(now));
+    const itemId = await seedItem(listId, senseId, 0, "new");
+
+    const data = await answerJson(await answer({
+      userId, itemId, eventId: "evt-template-good", action: "spell", answer: "put back",
+    }));
+    expect(data).toMatchObject({ correct: true, rating: "Good", item: { status: "done" } });
+    const expected = advanceCard(null, "Good", now);
+    expect(await cardOf(userId, senseId)).toEqual({ due_at: expected.dueMs, card_json: expected.state });
+  });
+
   it("首次拼写正确只奖一次：Good 加星建卡；同事件重发返回原结果且不重复加星", async () => {
     const u = 302;
     await seedUser(u, "首次对");

@@ -52,11 +52,12 @@ function cleanMeaning(raw) {
 }
 
 function cleanWord(w) {
-  return w
-    .replace(/^[.。!！?？,，;；、\s]+/, "")
-    .replace(/[.。!！?？,，;；、]+$/, "")
-    .trim()
-    .toLowerCase();
+  const word = w.replace(/^[.。!！?？,，;；、\s]+/, "");
+  return (/\.{3,}$/.test(word) ? word : stripEndingPunctuation(word)).trim().toLowerCase();
+}
+
+function stripEndingPunctuation(word) {
+  return word.replace(/[.。!！?？,，;；、]+$/, "");
 }
 
 function splitTermCell(termCell) {
@@ -75,7 +76,10 @@ function fnv1a(str) {
 }
 
 function senseKeyOf(accepted, meaning) {
-  const key = [...accepted].sort().join("/");
+  // 保留历史义项 ID，避免补全句型末尾的占位符时断开已有卡片关联。
+  const key = accepted.map((word) => (
+    /\.{3,}$/.test(word) ? stripEndingPunctuation(word).trimEnd() : word
+  )).sort().join("/");
   return `${key}@${fnv1a(key + "\u0000" + meaning)}`;
 }
 
@@ -527,7 +531,9 @@ export function formatPreview(result) {
 }
 
 export function renderBooksJson(result) {
-  const payload = { version: 1, source: SOURCE_LABEL, books: result.books };
+  // 装载以清单顺序生成 book_order；保留现有的三上优先。
+  const books = [...result.books].sort((a, b) => Number(b.id === "三上") - Number(a.id === "三上"));
+  const payload = { version: 1, source: SOURCE_LABEL, books };
   return JSON.stringify(payload, null, 2) + "\n";
 }
 

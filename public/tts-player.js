@@ -8,6 +8,8 @@
 // 仍是 current"的调用——被打断的旧调用的迟到事件一律忽略，否则会暂停
 // 新音频、错误切换机械音、或提前放行新调用（实测引发过串词+动画卡死）。
 
+import { withoutEllipses } from "./daily-judge.js";
+
 export const TTS_MAX_WAIT_MS = 4000;
 export const TTS_PREFETCH_CONCURRENCY = 3;
 
@@ -108,6 +110,7 @@ export function createTtsPlayer(env = {}) {
     speak(text) {
       settle(); // 打断旧朗读：旧的 promise 立即放行，不会悬挂
       cancelSynth();
+      text = withoutEllipses(text);
       const pending = prefetchJobs.get(text);
       if (pending) stopAudio();
       const a = ensureAudio();
@@ -177,7 +180,7 @@ export function createTtsPlayer(env = {}) {
     // speak() 时零网络秒起播，消除首次读音的合成/网络延迟。
     // 媒体元素走 Range 请求不会复用普通 HTTP 缓存，所以必须自己持有 blob。
     async prefetch(terms) {
-      await Promise.all(terms.map(prefetchTerm));
+      await Promise.all(terms.map((term) => prefetchTerm(withoutEllipses(term))));
     },
   };
 }

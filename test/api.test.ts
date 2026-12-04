@@ -15,9 +15,16 @@ async function applySchema() {
   await db.batch(statements.map((s) => db.prepare(s)));
 }
 
-async function json(res: Response) {
-  return await res.json();
+async function json<T = unknown>(res: Response) {
+  return await res.json<T>();
 }
+
+type LegacyReviewResult = {
+  state: { reps: number; lapses: number };
+  stars_awarded: number;
+  stars: number;
+  streak_days: number;
+};
 
 async function seedWord(term: string, meaning = "释义") {
   const r = await env.DB.prepare(
@@ -56,10 +63,10 @@ describe("kid: users + review + cover", () => {
 
   it("GET /api/users lists the two seeded kids", async () => {
     const res = await SELF.fetch("https://example.com/api/users");
-    const data = await json(res);
+    const data = await json<{ name: string }[]>(res);
     expect(res.status).toBe(200);
     expect(data.length).toBe(2);
-    expect(data.map((u: any) => u.name).sort()).toEqual(["哥哥", "弟弟"]);
+    expect(data.map((u) => u.name).sort()).toEqual(["哥哥", "弟弟"]);
   });
 
   it("POST /api/review creates state and awards a star on correct, bumps streak", async () => {
@@ -69,7 +76,7 @@ describe("kid: users + review + cover", () => {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ user_id: 1, word_id: wid, correct: true }),
     });
-    const data = await json(res);
+    const data = await json<LegacyReviewResult>(res);
     expect(res.status).toBe(200);
     expect(data.state.reps).toBe(1);
     expect(data.stars_awarded).toBe(1);
@@ -87,7 +94,7 @@ describe("kid: users + review + cover", () => {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ user_id: 1, word_id: wid, correct: false }),
     });
-    const data = await json(res);
+    const data = await json<LegacyReviewResult>(res);
     expect(data.state.reps).toBe(0);
     expect(data.state.lapses).toBe(1);
     expect(data.stars_awarded).toBe(0);
@@ -404,7 +411,7 @@ describe("kid: stats updates are atomic (no lost stars)", () => {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ user_id: 1, word_id: wid, correct: true }),
     });
-    const data = await json(res);
+    const data = await json<LegacyReviewResult>(res);
     expect(data.streak_days).toBe(4);
     expect(data.stars).toBe(11);
   });
@@ -418,7 +425,7 @@ describe("admin: units + import", () => {
       method: "POST", headers: { "content-type": "application/json", "x-admin-token": adminToken },
       body: JSON.stringify({ book: "人教PEP三上", unit: "Unit 1", sort_key: 1 }),
     });
-    const data = await json(res);
+    const data = await json<{ id: number }>(res);
     expect(res.status).toBe(200);
     expect(data.id).toBeGreaterThan(0);
   });

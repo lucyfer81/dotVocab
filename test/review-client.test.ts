@@ -20,7 +20,7 @@ describe("每日作答后台同步", () => {
         removeItem: (key: string) => saved.delete(key),
       };
       const disconnected = makePost([{}, {}]);
-      const original = createDailySync({ userId: 7, post: disconnected.post, storage });
+      const original = createDailySync({ userId: 7, post: disconnected.post, storage, locks: undefined });
       const day = "2026-11-28";
       const reveal = original.enqueue({ day, itemId: 19, action: "reveal", answer: null });
       const spell = original.enqueue({ day, itemId: 19, action: "spell", answer: "colour" });
@@ -30,7 +30,7 @@ describe("每日作答后台同步", () => {
       vi.clearAllTimers();
 
       const connected = makePost();
-      const resumed = createDailySync({ userId: 7, post: connected.post, storage });
+      const resumed = createDailySync({ userId: 7, post: connected.post, storage, locks: undefined });
       await resumed.flush();
       expect(connected.calls.map(({ body }) => [body.eventId, body.action])).toEqual([
         [reveal, "reveal"], [spell, "spell"],

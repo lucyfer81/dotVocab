@@ -3,7 +3,7 @@ import { bindSpellInput } from "./spell-input.js";
 import { sfx } from "./sfx.js";
 import { showConfirm, showToast } from "./ui.js";
 import { createTtsPlayer } from "./tts-player.js";
-import { matchesDailySpelling, normalizeDailyAnswer, spacingOnlyTarget } from "./daily-judge.js";
+import { matchesDailySpelling, normalizeDailyAnswer, spacingOnlyTarget, withoutEllipses } from "./daily-judge.js";
 import { createDailySync, recordPracticeAnswer, scheduleDailyItems } from "./review-client.js";
 import { slugFromPath, nameForSlug, resolveUser, SLUG_BY_NAME } from "./user-routing.js";
 
@@ -69,12 +69,10 @@ function waitForLaunch(el) {
 function escapeHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-// 加练的本地判定：按服务端下发的 accepted（别名表）trim+小写全等比较；
-// accepted 缺失时退回 term 本身。与每日作答的服务端判定同一归一规则。
+// 加练与每日作答共用拼写判定；accepted 缺失时退回 term 本身。
 function judgeAccepted(accepted, term, ans) {
-  const a = String(ans ?? "").trim().toLowerCase();
   const list = Array.isArray(accepted) && accepted.length ? accepted : [term];
-  return list.some((x) => String(x).trim().toLowerCase() === a);
+  return matchesDailySpelling(normalizeDailyAnswer("spell", ans), list);
 }
 
 // ---------- 空格提醒（2026-12-04）----------
@@ -94,7 +92,7 @@ function nudgeSpacing(s, state, raw, spellings) {
   const target = spacingOnlyTarget(raw, spellings);
   if (!target) return false;
   state.nudges++;
-  s.fb.innerHTML = spaceNudgeHtml(target, raw, state.nudges);
+  s.fb.innerHTML = spaceNudgeHtml(target, withoutEllipses(raw), state.nudges);
   s.spell.flashSpace();
   sfx.hint();
   return true;

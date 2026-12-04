@@ -3,6 +3,7 @@ import {
   shouldRejectInputType, sanitizeValue, renderMirrorHtml, diffHtml, diffResult,
   answerHtml, spaceIssue, spaceNudgeHtml, wordShapeHtml,
 } from "../public/spell-helpers.js";
+import { spacingOnlyTarget } from "../public/daily-judge.js";
 
 describe("shouldRejectInputType", () => {
   it("rejects replacement-style inserts (iOS autocorrect, paste, drop)", () => {
@@ -95,6 +96,12 @@ describe("answerHtml", () => {
   it("shows spaces in a revealed answer as the same visible dot", () => {
     expect(answerHtml("ice cream")).toBe(`ice<span class="sp">·</span>cream`);
   });
+  it("renders literal ellipses separately from space glyphs, with text escaped", () => {
+    expect(answerHtml("<put> ... back…")).toBe(
+      `&lt;put&gt;<span class="sp">·</span><span class="dots">...</span><span class="sp">·</span>back<span class="dots">…</span>`,
+    );
+    expect(answerHtml("mr.")).toBe("mr.");
+  });
 });
 
 describe("diffHtml", () => {
@@ -167,6 +174,13 @@ describe("diffHtml alignment", () => {
 });
 
 describe("diffResult notice", () => {
+  it("distinguishes each ellipsis character from spaces while keeping its match state", () => {
+    expect(diffResult("put ... back", "put.. back").html).toContain(
+      `<b class="bad sp">·</b><b class="ok dots">.</b><b class="ok dots">.</b><b class="bad dots">.</b><b class="ok sp">·</b>`,
+    );
+    expect(diffResult("put … back", "put … bak").html).toContain(`<b class="ok dots">…</b>`);
+    expect(diffResult("mr.", "mr").html).toContain(`<b class="bad">.</b>`);
+  });
   it("explains a missing space in words next to the diff", () => {
     expect(diffResult("ice cream", "icecrem").notice).toBe("少写了 1 个空格：单词之间要分开写");
     expect(diffResult("ice cream", "ice cream").notice).toBe("");
@@ -211,9 +225,17 @@ describe("space nudge", () => {
   });
   it("shows punctuation of the term as-is in the word shape, escaped", () => {
     expect(wordShapeHtml("ask ... for help")).toBe(
-      `<span class="w">${slots(3)}</span><span class="w">...</span><span class="w">${slots(3)}</span><span class="w">${slots(4)}</span>`
+      `<span class="w">${slots(3)}</span><span class="w"><span class="dots">...</span></span><span class="w">${slots(3)}</span><span class="w">${slots(4)}</span>`
     );
     expect(wordShapeHtml(`<x>`)).toBe(`<span class="w">&lt;${slots(1)}&gt;</span>`);
     expect(wordShapeHtml("don't")).toBe(`<span class="w">${slots(3)}&#39;${slots(1)}</span>`);
+  });
+  it("shows the second spacing nudge without the template placeholder", () => {
+    const target = spacingOnlyTarget("putback", ["put ... back"]);
+    expect(target).toBe("put back");
+    const html = spaceNudgeHtml(target!, "putback", 2);
+    expect(html).toContain("按「空格」补上");
+    expect(html).toContain(`<span class="w">${slots(3)}</span><span class="w">${slots(4)}</span>`);
+    expect(html).not.toContain("...");
   });
 });

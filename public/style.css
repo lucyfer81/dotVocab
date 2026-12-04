@@ -204,6 +204,7 @@ h1,h2,h3 { margin:0.4em 0; }
    被判错也看不出错在哪。现在：空格显示成淡色圆点；带空格的题让空格键发光
    （系统键盘下改为输入框右上角的小标签）；只差空格的提交先提醒、不判错。 */
 .sp { color: #9ca3af; }
+.dots { font-weight: 800; background: rgba(255,255,255,.14); border-radius: 3px; }
 .spell-mirror .sp { padding: 0 .1em; }                 /* 圆点两侧留出空格的宽度 */
 .cmp b.bad.sp { color: var(--bad); background: rgba(255,123,114,.4); border-radius: 4px; } /* 缺的空格：红点红底 */
 

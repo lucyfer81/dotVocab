@@ -1,7 +1,6 @@
 import { env } from "cloudflare:test";
 import { expect, it } from "vitest";
 import { LEGACY_SCHEMA_SQL, CUTOVER_SQL } from "./schema";
-// @ts-expect-error offline Node generator has no TS declarations
 import { curriculumStatements } from "../scripts/build-curriculum-sql.mjs";
 
 const db = env.DB as D1Database;

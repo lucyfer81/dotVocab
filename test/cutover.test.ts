@@ -31,7 +31,6 @@ import { env, SELF } from "cloudflare:test";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { adminToken } from "./helpers";
 import { LEGACY_SCHEMA_SQL, CUTOVER_SQL } from "./schema";
-// @ts-expect-error 离线 Node 生成器无类型声明
 import { curriculumStatements } from "../scripts/build-curriculum-sql.mjs";
 import books from "../data/curriculum/books.json";
 

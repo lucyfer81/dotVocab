@@ -1,5 +1,4 @@
 import { describe, it, expect } from "vitest";
-// @ts-expect-error 离线 Node 转换脚本（scripts/）不在 tsc 编译范围，无类型声明
 import { buildCurriculum, BOOK_SPECS } from "../scripts/build-curriculum.mjs";
 
 // 夹具模仿 vault 词表格式：每册一个 Markdown 文件，单元标题 + 两列表格。
